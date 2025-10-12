@@ -1,0 +1,151 @@
+{% extends 'layout.html' %}
+{% block content %}
+<section class="hero" id="features">
+	<div class="hero-content">
+		<div class="hero-left">
+			<div class="hero-intro">
+				<h1>Build Your Perfect Resume</h1>
+				<p class="hero-subtitle">Create professional resumes in minutes with our intelligent builder. Get smart suggestions, live preview, and export to PDF.</p>
+				<div class="features-grid">
+					<div class="feature-card">
+						<div class="feature-icon">✨</div>
+						<div class="feature-content">
+							<h3>Smart Suggestions</h3>
+							<p>AI-powered skill recommendations based on your experience</p>
+						</div>
+					</div>
+					<div class="feature-card">
+						<div class="feature-icon">👁️</div>
+						<div class="feature-content">
+							<h3>Live Preview</h3>
+							<p>See your resume come to life as you type</p>
+						</div>
+					</div>
+					<div class="feature-card">
+						<div class="feature-icon">📄</div>
+						<div class="feature-content">
+							<h3>PDF Export</h3>
+							<p>Download your resume as a professional PDF</p>
+						</div>
+					</div>
+				</div>
+				<div class="hero-actions">
+					<a class="btn btn--ghost" href="{{ url_for('sample_preview') }}">View Sample</a>
+					<a class="btn btn--primary" href="{{ url_for('sample_pdf') }}">Download Sample PDF</a>
+				</div>
+			</div>
+		</div>
+		<div class="hero-right">
+			<div class="form-container">
+				<div class="form-header">
+					<h2>Create Your Resume</h2>
+					<p>Fill in your details below to get started</p>
+				</div>
+				<form class="form" method="post" action="{{ url_for('preview') }}" enctype="multipart/form-data">
+					<div class="form-row">
+						<div class="form-group">
+							<label class="label">Full Name</label>
+							<input class="input" type="text" name="full_name" placeholder="Jane Doe" required />
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="form-group">
+							<label class="label">Email</label>
+							<input class="input" type="email" name="email" placeholder="jane@example.com" />
+						</div>
+						<div class="form-group">
+							<label class="label">Phone</label>
+							<input class="input" type="text" name="phone" placeholder="+1 555 123 4567" />
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="form-group full">
+							<label class="label">Profile Photo</label>
+							<input class="input" type="file" name="photo" accept="image/*" />
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="form-group full">
+							<label class="label">Professional Summary</label>
+							<textarea class="textarea" name="summary" placeholder="Driven developer with a passion for clean design..."></textarea>
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="form-group full">
+							<label class="label">Skills (comma-separated)</label>
+							<textarea class="textarea" name="skills" placeholder="Python, Flask, Pandas, HTML, CSS, JS"></textarea>
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="form-group full">
+							<label class="label">Education</label>
+							<textarea class="textarea" name="education" placeholder="B.Tech in CSE, XYZ University (2021-2025)"></textarea>
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="form-group full">
+							<label class="label">Experience</label>
+							<textarea class="textarea" name="experience" placeholder="Intern - ABC Corp: Built dashboards with Flask..."></textarea>
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="form-group full">
+							<label class="label">Projects</label>
+							<textarea class="textarea" name="projects" placeholder="Portfolio Website - Built with React and Flask..."></textarea>
+						</div>
+					</div>
+					<div class="form-actions">
+						<button class="btn btn--primary" type="submit">Preview Resume</button>
+						<a class="btn btn--ghost" href="#preview">Jump to Preview</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Live Preview Section -->
+<section class="live-preview-section" id="preview">
+	<div class="preview-container">
+		<div class="preview-header">
+			<h2>Live Preview</h2>
+			<p>See your resume update in real-time as you type</p>
+		</div>
+		<div class="preview-wrapper">
+			<div class="resume-preview" id="live-preview">
+				<div class="resume-grid">
+					<aside class="resume-sidebar">
+						<div class="preview-photo-container">
+							<img src="" alt="Profile Photo" class="preview-photo" style="display: none;" />
+						</div>
+						<div class="preview-name">Your Name</div>
+						<div class="preview-email">your.email@example.com</div>
+						<div class="preview-phone">+1 555 123 4567</div>
+						<div class="resume-divider"></div>
+						<div class="sidebar-title">Skills</div>
+						<div class="preview-skills">Your skills will appear here</div>
+					</aside>
+					<section class="resume-main">
+						<div class="resume-section">
+							<h3>Professional Summary</h3>
+							<div class="preview-summary">Your professional summary will appear here</div>
+						</div>
+						<div class="resume-section">
+							<h3>Education</h3>
+							<div class="preview-education">Your education details will appear here</div>
+						</div>
+						<div class="resume-section">
+							<h3>Experience</h3>
+							<div class="preview-experience">Your work experience will appear here</div>
+						</div>
+						<div class="resume-section">
+							<h3>Projects</h3>
+							<div class="preview-projects">Your projects will appear here</div>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}

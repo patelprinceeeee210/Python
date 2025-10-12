@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+{% block content %}
+<section class="grid-two" id="preview">
+	<div class="card">
+		<h2>Suggestions</h2>
+		<p class="muted">Consider adding these skills:</p>
+		<div class="badges">
+			{% for s in skill_suggestions %}
+			<span class="badge">{{ s }}</span>
+			{% endfor %}
+		</div>
+		<form class="actions" method="post" action="{{ url_for('download_pdf') }}">
+			<input type="hidden" name="full_name" value="{{ full_name }}" />
+			<input type="hidden" name="email" value="{{ email }}" />
+			<input type="hidden" name="phone" value="{{ phone }}" />
+			<input type="hidden" name="summary" value="{{ summary }}" />
+			<input type="hidden" name="skills" value="{{ skills }}" />
+			<input type="hidden" name="education" value="{{ education }}" />
+			<input type="hidden" name="experience" value="{{ experience }}" />
+			<input type="hidden" name="projects" value="{{ projects }}" />
+			<input type="hidden" name="photo_rel_path" value="{{ photo_rel_path }}" />
+			<button class="btn btn--primary" type="submit">Download PDF</button>
+			<a class="btn btn--ghost" href="/">Edit Details</a>
+		</form>
+	</div>
+	<div class="card">
+		<div class="resume-grid">
+			<aside class="resume-sidebar">
+				<div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+					{% if photo_rel_path %}
+					<img src="{{ url_for('static', filename=photo_rel_path) }}" alt="Avatar" class="avatar" />
+					{% endif %}
+					<div class="section-title">{{ full_name }}</div>
+					<div class="sidebar-item">{{ email }}</div>
+					<div class="sidebar-item">{{ phone }}</div>
+				</div>
+				<div class="resume-divider"></div>
+				<div class="sidebar-title">Skills</div>
+				<div class="sidebar-item">{{ skills }}</div>
+			</aside>
+			<section class="resume-main">
+				<div class="resume-section">
+					<h3>Professional Summary</h3>
+					<p>{{ summary|replace('\n','<br>')|safe }}</p>
+				</div>
+				<div class="resume-section">
+					<h3>Education</h3>
+					<p>{{ education|replace('\n','<br>')|safe }}</p>
+				</div>
+				<div class="resume-section">
+					<h3>Experience</h3>
+					<p>{{ experience|replace('\n','<br>')|safe }}</p>
+				</div>
+				<div class="resume-section">
+					<h3>Projects</h3>
+					<p>{{ projects|replace('\n','<br>')|safe }}</p>
+				</div>
+			</section>
+		</div>
+	</div>
+</section>
+{% endblock %}
